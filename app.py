@@ -585,10 +585,10 @@ def render_study_studio(provider: str):
 
 def render_translator():
     st.title("Translator", icon=":material/translate:")
-    st.caption("Translate your study notes into 30 languages with GPT-4o.")
-    openai_api_key = get_api_key("OPENAI_API_KEY")
+    st.caption("Translate your study notes into 30 languages with Groq.")
+    openai_api_key = get_api_key("GROQ_API_KEY")
     if not openai_api_key:
-        st.info("Add an OpenAI API key to enable GPT-4o translation.")
+        st.info("Add an Groq API key to enable translation.")
 
     with st.form("translation_form"):
         input_text = st.text_area(
@@ -624,8 +624,8 @@ def render_translator():
         if not input_text.strip():
             st.error("Enter some text to translate.")
         else:
-            llm = ChatOpenAI(
-                model="gpt-4o",
+            llm = ChatGroq(
+                model="openai/gpt-oss-20b",
                 temperature=0,
                 api_key=openai_api_key,
             )
