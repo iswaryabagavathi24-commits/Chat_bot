@@ -36,7 +36,7 @@ APP_DIR = Path(__file__).resolve().parent
 UPLOAD_DIR = APP_DIR / "uploads"
 PROVIDERS = {
     "Groq": ("GROQ_API_KEY", "openai/gpt-oss-20b"),
-    "Gemini": ("GOOGLE_API_KEY", "gemini-1.5-flash"),
+    "Gemini": ("GOOGLE_API_KEY", "gemini-2.0-flash-lite"),
     "OpenAI": ("OPENAI_API_KEY", "gpt-4o"),
 }
 FEATURES = [
